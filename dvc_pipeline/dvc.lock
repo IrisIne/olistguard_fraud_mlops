@@ -1,0 +1,32 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python ../common/prepare_fraud_dataset.py --data-dir ../common/data/raw
+      --output-dir ../data --random-seed 42 --test-cutoff-date 2018-01-01
+    deps:
+    - path: ../common/data/raw
+      hash: md5
+      md5: f327dfc3c141636e09b29c7fe329ca73.dir
+      size: 50458829
+      nfiles: 6
+    - path: ../common/prepare_fraud_dataset.py
+      hash: md5
+      md5: 978ac8cb8df1b3c7e1ad15be85623325
+      size: 8843
+    params:
+      params.yaml:
+        split.random_seed: 42
+        split.test_cutoff_date: '2018-01-01'
+    outs:
+    - path: ../data/customer_features.parquet
+      hash: md5
+      md5: 4ba612c3032fd4dbe99dff5c109f9c8b
+      size: 6233165
+    - path: ../data/test_fraud.parquet
+      hash: md5
+      md5: e7e651cb424d8f54b880e012dabdf78e
+      size: 6938153
+    - path: ../data/train_fraud.parquet
+      hash: md5
+      md5: 1b0b7baba2a2a8ad5eaa7519b5cd2048
+      size: 5779043
